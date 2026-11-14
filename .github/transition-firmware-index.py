@@ -86,7 +86,16 @@ def main():
     v2 = out / "v2"
     v2.mkdir(exist_ok=True)
     for channel in CHANNELS:
-        (v2 / f"{channel}.json").write_text(json.dumps(indexes[channel], indent=2) + "\n")
+        entries = indexes[channel]
+        positions = [i for i, release in enumerate(entries) if release.get("tag_name") == tags[channel]]
+        if len(positions) > 1:
+            raise ValueError(f"{channel}: duplicate bridge in v2 history")
+        v2_entries = list(entries)
+        if positions:
+            v2_entries[positions[0]] = legacy[channel][0]
+        else:
+            v2_entries.append(legacy[channel][0])
+        (v2 / f"{channel}.json").write_text(json.dumps(v2_entries, indent=2) + "\n")
     (v2 / "latest.json").write_text(json.dumps(latest, indent=2) + "\n")
     (v2 / "bridge.json").write_text(json.dumps({"version": 1, "bridges": {c: legacy[c][0] for c in CHANNELS}}, indent=2) + "\n")
     for channel in CHANNELS:

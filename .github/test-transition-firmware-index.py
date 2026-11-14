@@ -69,12 +69,29 @@ class TransitionTest(unittest.TestCase):
             (out / 'latest.json').write_text(json.dumps(self.latest))
             subprocess.run(['python3', str(path), str(out), str(bridge_dir), *TAGS.values()], check=True)
             for channel in TAGS:
-                self.assertEqual(json.loads((out / 'v2' / f'{channel}.json').read_text()), self.indexes[channel])
+                v2_entries = json.loads((out / 'v2' / f'{channel}.json').read_text())
+                self.assertEqual([r['tag_name'] for r in v2_entries], [r['tag_name'] for r in self.indexes[channel]])
+                self.assertEqual(v2_entries[1]['assets'][0]['sha256'], 'a' * 64)
                 self.assertEqual(json.loads((out / f'{channel}.json').read_text())[0]['tag_name'], TAGS[channel])
             self.assertEqual(json.loads((out / 'v2/latest.json').read_text()), self.latest)
             manifest = json.loads((out / 'v2/bridge.json').read_text())
             self.assertEqual(manifest['version'], 1)
             self.assertEqual({c: manifest['bridges'][c]['tag_name'] for c in TAGS}, TAGS)
+
+    def test_v2_retains_exact_bridge_after_rolling_window(self):
+        with tempfile.TemporaryDirectory() as root:
+            out = Path(root) / 'out'
+            bridge_dir = Path(root) / 'bridges'
+            out.mkdir(); bridge_dir.mkdir()
+            for channel in TAGS:
+                (out / f'{channel}.json').write_text(json.dumps([self.indexes[channel][0]]))
+                (bridge_dir / f'bridge-{channel}.json').write_text(json.dumps(self.bridges[channel]))
+            (out / 'latest.json').write_text(json.dumps(self.latest))
+            subprocess.run(['python3', str(path), str(out), str(bridge_dir), *TAGS.values()], check=True)
+            for channel in TAGS:
+                entries = json.loads((out / 'v2' / f'{channel}.json').read_text())
+                self.assertEqual([e['tag_name'] for e in entries], [f'{channel}-future', TAGS[channel]])
+                self.assertEqual(entries[-1]['assets'][0]['sha256'], 'a' * 64)
 
     def test_unpinned_v2_mirrors_gzip_legacy_without_bridge_manifest(self):
         mirror = path.with_name('prepare-v2-mirror.sh')
