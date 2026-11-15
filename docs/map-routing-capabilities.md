@@ -29,6 +29,6 @@ Attestations use the following shape. The digest keys, formats and tokens below 
 }
 ```
 
-The generator accepts a v1 index, an attestation file and an output path. Generation through `.github/generate-release-index.sh` is opt-in via `TILE_V2_ATTESTATIONS`; an empty or entirely unattested index is refused. The file is currently not generated in the deployment workflow.
+The standalone generator accepts a v1 index, an attestation file and an output path; an empty or entirely unattested index is refused. It is not connected to the deployment workflow. Activation requires a guarded legacy boundary and compatible consumers first.
 
 Before activation, the map and routing producers must create verified attestations from the actual assets, and the dashboard and installers must enforce the v2 requirements using capabilities of the board and installation environment that will consume them. In particular, a routing graph's Valhalla compatibility and a display map's MBTiles, vector-tile and search schema must be qualified rather than inferred from filenames or a decoder's presence. Clients must reject missing or unknown mandatory requirements, verify downloads and reconstructed targets, and retain a compatible full fallback. The legacy indexes also need a verified per-region compatibility boundary and retention before any incompatible new format is published; a v2 endpoint alone does not protect older clients.

@@ -213,13 +213,3 @@ fi
 python3 "$(dirname "${BASH_SOURCE[0]}")/annotate-ota-v2.py" \
   "$OUTDIR/v2" "$(dirname "${BASH_SOURCE[0]}")/ota-v2-backfill.json"
 echo "V2 indexes annotated with verified OTA capability metadata"
-
-# Map/routing v2 remains disabled until producer attestations and consumers are
-# qualified. Never infer supported formats from the old asset filenames.
-if [ -n "${TILE_V2_ATTESTATIONS:-}" ]; then
-  python3 "$(dirname "${BASH_SOURCE[0]}")/build-map-capability-index.py" \
-    "$OUTDIR/maps-routing.json" "$TILE_V2_ATTESTATIONS" "$OUTDIR/v2/maps-routing.json"
-elif [ -e "$OUTDIR/v2/maps-routing.json" ]; then
-  echo 'ERROR: stale map/routing v2 index exists while attestations are unset' >&2
-  exit 1
-fi
