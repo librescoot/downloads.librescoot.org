@@ -63,6 +63,7 @@ jobs:
           node .github/test-firmware-index.js
           .github/test-tiles-index.sh
           python3 .github/test-map-index.py
+          python3 .github/test-map-capability-index.py
           .github/test-installer-index.sh
           python3 .github/test-installer-beta-index.py
           python3 .github/test-installer-beta-validation.py

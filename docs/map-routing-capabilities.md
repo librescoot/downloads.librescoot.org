@@ -1,0 +1,34 @@
+# Map and routing capability index
+
+The capability index is prepared for `/releases/v2/maps-routing.json` and is not enabled by default. The existing `/releases/maps-routing.json`, `/releases/tiles.json`, and flat indexes keep their current formats. Do not publish incompatible tile formats through those legacy indexes: deployed clients do not understand mandatory capability fields there.
+
+The prepared v2 index has `version: 2` and retains the region metadata and the `map` and `routing` fields. A full asset is eligible for inclusion only when an explicit attestation binds its SHA-256 to the region, kind, content format and a nonempty `requires` list. The required token `map.format.<format>` or `routing.format.<format>` cannot be omitted. Missing or unverified metadata never implies compatibility. A null `map` or `routing` means that no attested asset is available.
+
+Compressed routing variants and deltas require their own SHA-256-bound attestations. Their target digest must match the enclosing full asset. Deltas also bind their base digest, identify their patch algorithm and require both `<kind>.format.<format>` and `patch.algorithm.<algorithm>`. This distinguishes an MBTiles canonical stream format from the patch algorithm used on that stream. A compressed variant's codec must agree with its attestation. Unknown extra requirements are preserved for clients to reject.
+
+Attestations use the following shape. The digest keys, formats and tokens below are examples, not claims about published assets:
+
+```json
+{
+  "version": 1,
+  "assets": {
+    "<full-map-sha256>": {
+      "region": "graz",
+      "kind": "map",
+      "format": "mbtiles-mvt-v1",
+      "requires": ["map.format.mbtiles-mvt-v1"]
+    },
+    "<compressed-routing-sha256>": {
+      "region": "graz",
+      "kind": "routing-compressed",
+      "format": "zstd",
+      "requires": ["routing-compressed.format.zstd"],
+      "target_sha256": "<uncompressed-routing-sha256>"
+    }
+  }
+}
+```
+
+The generator accepts a v1 index, an attestation file and an output path. Generation through `.github/generate-release-index.sh` is opt-in via `TILE_V2_ATTESTATIONS`; an empty or entirely unattested index is refused. The file is currently not generated in the deployment workflow.
+
+Before activation, the map and routing producers must create verified attestations from the actual assets, and the dashboard and installers must enforce the v2 requirements using capabilities of the board and installation environment that will consume them. In particular, a routing graph's Valhalla compatibility and a display map's MBTiles, vector-tile and search schema must be qualified rather than inferred from filenames or a decoder's presence. Clients must reject missing or unknown mandatory requirements, verify downloads and reconstructed targets, and retain a compatible full fallback. The legacy indexes also need a verified per-region compatibility boundary and retention before any incompatible new format is published; a v2 endpoint alone does not protect older clients.
