@@ -25,6 +25,8 @@ def read_json(path):
 def pinned_asset(asset, slug, kind):
     if not isinstance(asset, dict):
         raise ValueError(f"{slug}: missing pinned {kind} asset")
+    if any(isinstance(key, str) and key.casefold() == "requires" for key in asset):
+        raise ValueError(f"{slug}: pinned {kind} has requirements legacy clients cannot enforce")
     digest, size, url, version = (asset.get(k) for k in ("sha256", "size", "url", "version"))
     if not isinstance(digest, str) or not SHA256.fullmatch(digest):
         raise ValueError(f"{slug}: invalid pinned {kind} digest")
@@ -62,6 +64,8 @@ def build(current, boundary):
         metadata, pin = regions[slug], pins[slug]
         if not isinstance(slug, str) or not REGION.fullmatch(slug) or not isinstance(metadata, dict) or not isinstance(pin, dict):
             raise ValueError("invalid legacy region")
+        if any(isinstance(key, str) and key.casefold() == "requires" for key in metadata):
+            raise ValueError(f"{slug}: region has requirements legacy clients cannot enforce")
         map_name, map_asset = pinned_asset(pin.get("map"), slug, "map")
         route_name, route_asset = pinned_asset(pin.get("routing"), slug, "routing")
         maps.append({"name": map_name, **map_asset})

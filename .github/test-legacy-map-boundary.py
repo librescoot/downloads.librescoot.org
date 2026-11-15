@@ -49,9 +49,16 @@ class LegacyBoundaryTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'missing pinned routing'):
             index.build(self.current, self.boundary)
 
+    def test_rejects_region_level_requirements(self):
+        self.current['regions']['graz']['requires'] = ['future.feature']
+        with self.assertRaisesRegex(ValueError, 'region has requirements'):
+            index.build(self.current, self.boundary)
+
     def test_refuses_invalid_or_unpinned_assets(self):
         changes = [lambda x: x.update(sha256=None), lambda x: x.update(size=0),
                    lambda x: x.update(version='latest'),
+                   lambda x: x.update(requires=['future.format']),
+                   lambda x: x.update(Requires=None),
                    lambda x: x.update(url=x['url'].replace('tiles_graz', 'tiles_vienna')),
                    lambda x: x.update(url=x['url'].replace('https://', 'http://'))]
         for change in changes:
