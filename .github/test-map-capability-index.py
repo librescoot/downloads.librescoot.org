@@ -45,6 +45,8 @@ class MapCapabilityIndexTest(unittest.TestCase):
         self.assertEqual(region['routing']['requires'], ['routing.format.valhalla-3.6.3'])
         self.assertEqual(region['map']['deltas'][0]['requires'], ['map-delta.format.mbtiles-canonical-v1', 'patch.algorithm.hdiffpatch'])
         self.assertEqual(region['routing']['compressed']['requires'], ['routing-compressed.format.zstd'])
+        self.assertEqual(region['map']['deltas'][0]['target_sha256'], 'a' * 64)
+        self.assertEqual(region['routing']['compressed']['target_sha256'], 'b' * 64)
         self.assertEqual(self.v1, before)
 
     def test_missing_attestation_never_guesses_format(self):

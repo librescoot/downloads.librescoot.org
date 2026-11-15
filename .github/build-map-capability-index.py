@@ -63,7 +63,10 @@ def describe(asset, policies, region, kind, target=None):
             raise ValueError(f"{region}: invalid delta base")
         if policy.get("base_sha256") != asset["base_sha256"]:
             raise ValueError(f"{region}: delta base differs from attestation")
-    return {**copy.deepcopy(asset), "format": fmt, "requires": list(requires)}
+    described = {**copy.deepcopy(asset), "format": fmt, "requires": list(requires)}
+    if target is not None:
+        described["target_sha256"] = target
+    return described
 
 
 def build(v1, attestations):
