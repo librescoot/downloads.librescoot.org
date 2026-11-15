@@ -42,6 +42,8 @@ class MapCapabilityIndexTest(unittest.TestCase):
         self.assertEqual(v2['version'], 2)
         region = v2['regions']['graz']
         self.assertEqual(region['map']['requires'], ['map.format.mbtiles-mvt-v1'])
+        self.assertEqual((region['map']['region'], region['map']['kind']), ('graz', 'map'))
+        self.assertEqual((region['routing']['region'], region['routing']['kind']), ('graz', 'routing'))
         self.assertEqual(region['routing']['requires'], ['routing.format.valhalla-3.6.3'])
         self.assertEqual(region['map']['deltas'][0]['requires'], ['map-delta.format.mbtiles-canonical-v1', 'patch.algorithm.hdiffpatch'])
         self.assertEqual(region['routing']['compressed']['requires'], ['routing-compressed.format.zstd'])
