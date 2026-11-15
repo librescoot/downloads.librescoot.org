@@ -34,7 +34,13 @@ def valid_asset(asset):
     return parsed.scheme == "https" and bool(parsed.hostname) and not parsed.username and not parsed.password and not parsed.fragment
 
 
+def reject_source_requirements(value, label):
+    if isinstance(value, dict) and any(isinstance(key, str) and key.casefold() == "requires" for key in value):
+        raise ValueError(f"{label}: v1 source declares requirements that cannot be discarded")
+
+
 def describe(asset, policies, region, kind, target=None):
+    reject_source_requirements(asset, f"{region}: {kind}")
     if not valid_asset(asset):
         return None
     policy = policies.get(asset["sha256"])
@@ -74,11 +80,13 @@ def build(v1, attestations):
         raise ValueError("invalid v1 map/routing index")
     if not isinstance(attestations, dict) or attestations.get("version") != 1 or not isinstance(attestations.get("assets"), dict):
         raise ValueError("invalid tile capability attestations")
+    reject_source_requirements(v1, "index")
     policies = attestations["assets"]
     regions = {}
     for slug, region in v1["regions"].items():
         if not isinstance(slug, str) or not isinstance(region, dict):
             raise ValueError("invalid map region")
+        reject_source_requirements(region, slug)
         entry = {key: copy.deepcopy(value) for key, value in region.items() if key not in ("map", "routing")}
         for kind in ("map", "routing"):
             original = region.get(kind)

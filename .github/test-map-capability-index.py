@@ -94,6 +94,20 @@ class MapCapabilityIndexTest(unittest.TestCase):
             self.assertIn(b'duplicate JSON key', result.stderr)
             self.assertFalse(output.exists())
 
+    def test_source_requirements_are_never_discarded(self):
+        for path in ((), ('regions', 'graz'), ('regions', 'graz', 'map'),
+                     ('regions', 'graz', 'map', 'deltas', 0),
+                     ('regions', 'graz', 'routing', 'compressed')):
+            for key in ('requires', 'Requires'):
+                with self.subTest(path=path, key=key):
+                    source = copy.deepcopy(self.v1)
+                    value = source
+                    for part in path:
+                        value = value[part]
+                    value[key] = ['future.codec']
+                    with self.assertRaisesRegex(ValueError, 'cannot be discarded'):
+                        index.build(source, self.policies)
+
     def test_missing_digest_or_invalid_url_is_not_offered(self):
         for mutate in (lambda a: a.update(sha256=None), lambda a: a.update(url='http://example.test/a'), lambda a: a.update(size=0)):
             with self.subTest(mutate=mutate):
