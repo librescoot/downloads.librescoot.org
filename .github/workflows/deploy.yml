@@ -66,6 +66,7 @@ jobs:
           python3 .github/test-map-capability-index.py
           python3 .github/test-legacy-map-boundary.py
           python3 .github/test-prepare-map-feeds.py
+          python3 .github/test-map-retention.py
           .github/test-installer-index.sh
           python3 .github/test-installer-beta-index.py
           python3 .github/test-installer-beta-validation.py

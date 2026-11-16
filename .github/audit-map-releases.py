@@ -6,6 +6,7 @@ import os
 import re
 import sys
 import urllib.request
+import urllib.error
 from datetime import datetime, timedelta, timezone
 
 BASE = "https://api.github.com/repos/librescoot"
@@ -38,7 +39,7 @@ def github_releases(repo, token):
         page += 1
 
 
-def live_urls(repo, listing, manifest, legacy):
+def live_urls(repo, listing, manifest, legacy, v2=None):
     if not isinstance(listing, list) or not listing or manifest.get("version") != 1:
         raise ValueError(f"missing live index for {repo}")
     regions = manifest.get("regions")
@@ -77,6 +78,28 @@ def live_urls(repo, listing, manifest, legacy):
                 old.add(delta["url"])
     if flat != old:
         raise ValueError(f"flat and legacy tiles indexes disagree for {repo}")
+    if v2 is not None:
+        if v2.get('version') != 2 or not isinstance(v2.get('regions'), dict) or not v2['regions']:
+            raise ValueError('invalid v2 maps-routing index')
+        kind = 'map' if repo == 'osm-tiles' else 'routing'
+        for region in v2['regions'].values():
+            if not isinstance(region, dict):
+                raise ValueError('invalid v2 map region')
+            asset = region.get(kind)
+            if asset is None:
+                continue
+            if not isinstance(asset, dict) or not isinstance(asset.get('url'), str):
+                raise ValueError(f'invalid v2 {kind} asset')
+            flat.add(asset['url'])
+            derivatives = asset.get('deltas', [])
+            if not isinstance(derivatives, list):
+                raise ValueError(f'invalid v2 {kind} deltas')
+            if kind == 'routing' and asset.get('compressed') is not None:
+                derivatives = [*derivatives, asset['compressed']]
+            for item in derivatives:
+                if not isinstance(item, dict) or not isinstance(item.get('url'), str):
+                    raise ValueError(f'invalid v2 {kind} derivative')
+                flat.add(item['url'])
     return flat
 
 
@@ -114,10 +137,16 @@ def main():
     token = os.environ.get("GITHUB_TOKEN")
     manifest = fetch_json(f"{SITE}/maps-routing.json")
     legacy = fetch_json(f"{SITE}/tiles.json")
+    try:
+        v2 = fetch_json(f"{SITE}/v2/maps-routing.json")
+    except urllib.error.HTTPError as exc:
+        if exc.code != 404:
+            raise
+        v2 = None
     now = datetime.now(timezone.utc)
     for repo in PATTERNS:
         listing = fetch_json(f"{SITE}/{repo}.json")
-        current = live_urls(repo, listing, manifest, legacy)
+        current = live_urls(repo, listing, manifest, legacy, v2)
         candidates = audit(github_releases(repo, token), repo, current, now)
         print(f"{repo}: {len(current)} indexed assets; {len(candidates)} cleanup candidates (dry run)")
         for tag, count, size in candidates:

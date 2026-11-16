@@ -62,6 +62,22 @@ class RetentionTest(unittest.TestCase):
             module.live_urls("osm-tiles", [{"url": url}], manifest,
                              {"alsace": {"map": {"url": "https://example.invalid/stale"}}})
 
+    def test_v2_assets_and_derivatives_are_retained_alongside_legacy(self):
+        url = asset('tiles_alsace.mbtiles', 'tiles-old')['browser_download_url']
+        newer = asset('tiles_alsace.mbtiles', 'tiles-new')['browser_download_url']
+        delta = 'https://example.invalid/tiles_alsace.hdelta'
+        manifest = {'version': 1, 'regions': {'alsace': {'map': {'url': url}, 'routing': None}}}
+        legacy = {'alsace': {'map': {'url': url}, 'valhalla': None}}
+        v2 = {'version': 2, 'regions': {'alsace': {'map': {'url': newer, 'deltas': [{'url': delta}]}}}}
+        current = module.live_urls('osm-tiles', [{'url': url}], manifest, legacy, v2)
+        self.assertEqual(current, {url, newer, delta})
+        releases = [release('tiles-new', 20, asset('tiles_alsace.mbtiles', 'tiles-new')),
+                    release('tiles-old', 90, asset('tiles_alsace.mbtiles', 'tiles-old'))]
+        self.assertEqual(module.audit(releases, 'osm-tiles', current - {delta}, NOW), [])
+        v2['regions']['alsace']['map']['deltas'] = [{'sha256': 'a' * 64}]
+        with self.assertRaises(ValueError):
+            module.live_urls('osm-tiles', [{'url': url}], manifest, legacy, v2)
+
     def test_fixed_latest_is_never_a_candidate(self):
         old = release("latest", 90, asset("valhalla_tiles_alsace.tar", "latest"))
         new = release("tiles-new", 8, asset("valhalla_tiles_alsace.tar", "tiles-new"))
