@@ -121,8 +121,25 @@ if [ -f "$map_attestations" ] || [ -f "$map_boundary" ]; then
     echo "ERROR: map v2 requires both asset attestations and the legacy boundary" >&2
     exit 1
   }
+  map_producers="$(dirname "${BASH_SOURCE[0]}")/map-trusted-producers.json"
+  [ -f "$map_producers" ] || { echo "ERROR: missing trusted map producers" >&2; exit 1; }
+  echo '{}' > "$map_releases/tag-commits.json"
+  while IFS=$'\t' read -r repo tag; do
+    [[ "$repo" == osm-tiles || "$repo" == valhalla-tiles ]] || exit 1
+    [[ "$tag" =~ ^tiles-[A-Za-z0-9]+$ ]] || exit 1
+    ref=$(gh_api "https://api.github.com/repos/librescoot/$repo/git/ref/tags/$tag") || continue
+    sha=$(printf '%s' "$ref" | jq -r 'if .object.type == "commit" then .object.sha else empty end')
+    [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || continue
+    jq --arg repo "$repo" --arg tag "$tag" --arg sha "$sha" '.[$repo][$tag] = $sha' \
+      "$map_releases/tag-commits.json" > "$map_releases/next.json"
+    mv "$map_releases/next.json" "$map_releases/tag-commits.json"
+  done < <(jq -r '.regions[] | ["osm-tiles", .map.version], ["valhalla-tiles", .routing.version] | @tsv' \
+    "$OUTDIR/maps-routing.json" | sort -u)
+  python3 "$(dirname "${BASH_SOURCE[0]}")/derive-map-attestations.py" \
+    "$OUTDIR/maps-routing.json" "$map_attestations" "$map_producers" "$map_releases/tag-commits.json" \
+    "$map_releases/map-attestations.json"
   python3 "$(dirname "${BASH_SOURCE[0]}")/prepare-map-feeds.py" \
-    "$OUTDIR/maps-routing.json" "$map_attestations" "$map_boundary" "$map_releases/prepared"
+    "$OUTDIR/maps-routing.json" "$map_releases/map-attestations.json" "$map_boundary" "$map_releases/prepared"
   mkdir -p "$OUTDIR/v2"
   for name in maps-routing.json tiles.json osm-tiles.json valhalla-tiles.json; do
     mv "$map_releases/prepared/$name" "$OUTDIR/$name"

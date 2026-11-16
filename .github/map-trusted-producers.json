@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "producers": {
+    "osm-tiles": {
+      "5b929c04bfa1ecfd759793529c8aecd1c91afe3b": "mbtiles-mvt-v1"
+    },
+    "valhalla-tiles": {
+      "c1574359dca11fbadaef5285477fb5c423061ba8": "valhalla-3.6.3",
+      "bfc114ed643771abe184f89870713fa4309a2f33": "valhalla-3.6.3"
+    }
+  }
+}
