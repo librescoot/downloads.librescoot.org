@@ -113,6 +113,24 @@ jq -n \
   > "${OUTDIR}/tiles.json"
 echo "tiles.json: combined index written"
 
+# Activate both map feeds together only when both reviewed inputs are present.
+map_attestations="$(dirname "${BASH_SOURCE[0]}")/map-v2-attestations.json"
+map_boundary="$(dirname "${BASH_SOURCE[0]}")/map-legacy-boundary.json"
+if [ -f "$map_attestations" ] || [ -f "$map_boundary" ]; then
+  [ -f "$map_attestations" ] && [ -f "$map_boundary" ] || {
+    echo "ERROR: map v2 requires both asset attestations and the legacy boundary" >&2
+    exit 1
+  }
+  python3 "$(dirname "${BASH_SOURCE[0]}")/prepare-map-feeds.py" \
+    "$OUTDIR/maps-routing.json" "$map_attestations" "$map_boundary" "$map_releases/prepared"
+  mkdir -p "$OUTDIR/v2"
+  for name in maps-routing.json tiles.json osm-tiles.json valhalla-tiles.json; do
+    mv "$map_releases/prepared/$name" "$OUTDIR/$name"
+  done
+  mv "$map_releases/prepared/v2/maps-routing.json" "$OUTDIR/v2/maps-routing.json"
+  echo "map v2 and pinned legacy boundary prepared"
+fi
+
 # Generate firmware index for each channel
 for channel in nightly testing stable; do
   case "$channel" in
