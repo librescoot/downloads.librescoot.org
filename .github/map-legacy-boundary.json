@@ -1,0 +1,405 @@
+{
+  "version": 1,
+  "regions": {
+    "alsace": {
+      "map": {
+        "url": "https://github.com/librescoot/osm-tiles/releases/download/tiles-20261108T194315Z/tiles_alsace.mbtiles",
+        "size": 83558400,
+        "sha256": "e96565b695963375fc4271f7af2c1309f041dae2053836e2accbbfdb526b6cbe",
+        "version": "tiles-20261108T194315Z",
+        "updated_at": "2026-11-08T21:02:30Z"
+      },
+      "routing": {
+        "url": "https://github.com/librescoot/valhalla-tiles/releases/download/tiles-20261107T030124Z/valhalla_tiles_alsace.tar",
+        "size": 78315520,
+        "sha256": "3c45a06620b63413429c1797be463a8fba64d5a62171e39455fbe1925d56814a",
+        "version": "tiles-20261107T030124Z",
+        "updated_at": "2026-11-07T03:11:07Z"
+      }
+    },
+    "baden-wuerttemberg": {
+      "map": {
+        "url": "https://github.com/librescoot/osm-tiles/releases/download/tiles-20261108T194315Z/tiles_baden-wuerttemberg.mbtiles",
+        "size": 476250112,
+        "sha256": "86946b4f1a3852b07f5b70d34a8a824326d7e2ba41cd24fd5106aea763753a8c",
+        "version": "tiles-20261108T194315Z",
+        "updated_at": "2026-11-08T22:48:11Z"
+      },
+      "routing": {
+        "url": "https://github.com/librescoot/valhalla-tiles/releases/download/tiles-20261107T030124Z/valhalla_tiles_baden-wuerttemberg.tar",
+        "size": 489850880,
+        "sha256": "dfdd6a4fa9c0c3125b71a478da439a0b514fa07da8adf76fc4a35c60249500c5",
+        "version": "tiles-20261107T030124Z",
+        "updated_at": "2026-11-07T03:11:36Z"
+      }
+    },
+    "bayern": {
+      "map": {
+        "url": "https://github.com/librescoot/osm-tiles/releases/download/tiles-20261108T194315Z/tiles_bayern.mbtiles",
+        "size": 593887232,
+        "sha256": "33f3db580d7de612fd230ac5568eb2660fac026064eb44ff58856b079bbd4d71",
+        "version": "tiles-20261108T194315Z",
+        "updated_at": "2026-11-08T21:50:37Z"
+      },
+      "routing": {
+        "url": "https://github.com/librescoot/valhalla-tiles/releases/download/tiles-20261107T030124Z/valhalla_tiles_bayern.tar",
+        "size": 729620480,
+        "sha256": "45191e3662aa38bc45b1c2044d84ec3045c75fe3cc96787ce00c1768fe094f06",
+        "version": "tiles-20261107T030124Z",
+        "updated_at": "2026-11-07T03:11:46Z"
+      }
+    },
+    "belgium": {
+      "map": {
+        "url": "https://github.com/librescoot/osm-tiles/releases/download/tiles-20261108T194315Z/tiles_belgium.mbtiles",
+        "size": 584253440,
+        "sha256": "d039d9779319fdde9300e58c89d1773b358754b40605edf9b816ac843b4598fc",
+        "version": "tiles-20261108T194315Z",
+        "updated_at": "2026-11-08T23:35:25Z"
+      },
+      "routing": {
+        "url": "https://github.com/librescoot/valhalla-tiles/releases/download/tiles-20261107T030124Z/valhalla_tiles_belgium.tar",
+        "size": 367974400,
+        "sha256": "2a6993225d3e28c789c1f93ec8c0fee8d99070b845488c5565e82b9f2c536f61",
+        "version": "tiles-20261107T030124Z",
+        "updated_at": "2026-11-07T03:11:31Z"
+      }
+    },
+    "berlin_brandenburg": {
+      "map": {
+        "url": "https://github.com/librescoot/osm-tiles/releases/download/tiles-20261108T194315Z/tiles_berlin_brandenburg.mbtiles",
+        "size": 210173952,
+        "sha256": "16d02d9f45766f5777c2e92fd8748c6edb802066ccbdda2884ae07cbcf60faf7",
+        "version": "tiles-20261108T194315Z",
+        "updated_at": "2026-11-08T22:59:05Z"
+      },
+      "routing": {
+        "url": "https://github.com/librescoot/valhalla-tiles/releases/download/tiles-20261107T030124Z/valhalla_tiles_berlin_brandenburg.tar",
+        "size": 199905280,
+        "sha256": "cfc8b7f7c7ffd0291b0b3cda716b500c58600990ddaedbb199f794c275994a4b",
+        "version": "tiles-20261107T030124Z",
+        "updated_at": "2026-11-07T03:11:22Z"
+      }
+    },
+    "bremen": {
+      "map": {
+        "url": "https://github.com/librescoot/osm-tiles/releases/download/tiles-20261108T194315Z/tiles_bremen.mbtiles",
+        "size": 16252928,
+        "sha256": "c9d309e9c1c9b4a8ee59b4d51d8c11d87a3b1b6e28886aa875b39dfc9bb4dc1f",
+        "version": "tiles-20261108T194315Z",
+        "updated_at": "2026-11-08T22:20:48Z"
+      },
+      "routing": {
+        "url": "https://github.com/librescoot/valhalla-tiles/releases/download/tiles-20261107T085513Z/valhalla_tiles_bremen.tar",
+        "size": 12953600,
+        "sha256": "9abbbb59860049bdfcbe93a664c7f3f8f063072c5136ffc925fbe90a2f89aeab",
+        "version": "tiles-20261107T085513Z",
+        "updated_at": "2026-11-07T08:55:25Z"
+      }
+    },
+    "graz": {
+      "map": {
+        "url": "https://github.com/librescoot/osm-tiles/releases/download/tiles-20261108T194315Z/tiles_graz.mbtiles",
+        "size": 24969216,
+        "sha256": "365790d08900efeb0f50146057e57f58243df2fa471f9f28f77239a551dc366a",
+        "version": "tiles-20261108T194315Z",
+        "updated_at": "2026-11-08T20:31:23Z"
+      },
+      "routing": {
+        "url": "https://github.com/librescoot/valhalla-tiles/releases/download/tiles-20261107T030124Z/valhalla_tiles_graz.tar",
+        "size": 26265600,
+        "sha256": "8a4fb53d8c9616076235052597583e3b4cf08509ad23d0cf4a67bb1f403636cb",
+        "version": "tiles-20261107T030124Z",
+        "updated_at": "2026-11-07T03:10:58Z"
+      }
+    },
+    "hamburg": {
+      "map": {
+        "url": "https://github.com/librescoot/osm-tiles/releases/download/tiles-20261108T194315Z/tiles_hamburg.mbtiles",
+        "size": 29949952,
+        "sha256": "68647727507cc354806ec3dd4d38672a7edcb276f33b779604964f79a295c224",
+        "version": "tiles-20261108T194315Z",
+        "updated_at": "2026-11-08T21:19:04Z"
+      },
+      "routing": {
+        "url": "https://github.com/librescoot/valhalla-tiles/releases/download/tiles-20261107T030124Z/valhalla_tiles_hamburg.tar",
+        "size": 30289920,
+        "sha256": "a91387bd2e59afd93495f781d0327ed8bf2340468f3079cb0596319850f8cd16",
+        "version": "tiles-20261107T030124Z",
+        "updated_at": "2026-11-07T03:10:58Z"
+      }
+    },
+    "hessen": {
+      "map": {
+        "url": "https://github.com/librescoot/osm-tiles/releases/download/tiles-20261108T194315Z/tiles_hessen.mbtiles",
+        "size": 270794752,
+        "sha256": "e40e130ebb4ee43563706bf31f22448965e53b44c3a32e02029c54f07e58eb40",
+        "version": "tiles-20261108T194315Z",
+        "updated_at": "2026-11-08T20:10:01Z"
+      },
+      "routing": {
+        "url": "https://github.com/librescoot/valhalla-tiles/releases/download/tiles-20261107T030124Z/valhalla_tiles_hessen.tar",
+        "size": 248514560,
+        "sha256": "f811578eda698ef3053810a530b4bb6f27ac59916ccd3bbf405084e6bbd8a2e8",
+        "version": "tiles-20261107T030124Z",
+        "updated_at": "2026-11-07T03:11:25Z"
+      }
+    },
+    "ile-de-france": {
+      "map": {
+        "url": "https://github.com/librescoot/osm-tiles/releases/download/tiles-20261108T194315Z/tiles_ile-de-france.mbtiles",
+        "size": 175112192,
+        "sha256": "fa804d7db57e75896dcbcb5990960e911b894a5a0ed17e6878c09865ac355cd6",
+        "version": "tiles-20261108T194315Z",
+        "updated_at": "2026-11-08T22:06:08Z"
+      },
+      "routing": {
+        "url": "https://github.com/librescoot/valhalla-tiles/releases/download/tiles-20261107T030124Z/valhalla_tiles_ile-de-france.tar",
+        "size": 168980480,
+        "sha256": "2714895a66edc517f1f9dd9ec5a8e58e5f8d07412c5b5c190995bbea16419af5",
+        "version": "tiles-20261107T030124Z",
+        "updated_at": "2026-11-07T03:11:17Z"
+      }
+    },
+    "islas-baleares": {
+      "map": {
+        "url": "https://github.com/librescoot/osm-tiles/releases/download/tiles-20261108T194315Z/tiles_islas-baleares.mbtiles",
+        "size": 31457280,
+        "sha256": "80df59132394c5822e90f33056eeb82610429eade0bde2fccbdf792b27b8a6cb",
+        "version": "tiles-20261108T194315Z",
+        "updated_at": "2026-11-08T20:19:25Z"
+      },
+      "routing": {
+        "url": "https://github.com/librescoot/valhalla-tiles/releases/download/tiles-20261107T030124Z/valhalla_tiles_islas-baleares.tar",
+        "size": 37928960,
+        "sha256": "7e665666b99d850ff325ffc7379e56e1e63258b2b4cd6c4817623b1e670841ed",
+        "version": "tiles-20261107T030124Z",
+        "updated_at": "2026-11-07T03:11:00Z"
+      }
+    },
+    "italy-nord-ovest": {
+      "map": {
+        "url": "https://github.com/librescoot/osm-tiles/releases/download/tiles-20261108T194315Z/tiles_italy-nord-ovest.mbtiles",
+        "size": 405143552,
+        "sha256": "76713f79177f432f6b8a972f3c891013e4a814c71c34ca1aca35a8eac6474015",
+        "version": "tiles-20261108T194315Z",
+        "updated_at": "2026-11-08T20:56:26Z"
+      },
+      "routing": {
+        "url": "https://github.com/librescoot/valhalla-tiles/releases/download/tiles-20261107T030124Z/valhalla_tiles_italy-nord-ovest.tar",
+        "size": 422686720,
+        "sha256": "492801a9f0da5e5f367c7b2ae7c18d0cb327137b551cf2dc1ccaa341cc851ea7",
+        "version": "tiles-20261107T030124Z",
+        "updated_at": "2026-11-07T03:11:32Z"
+      }
+    },
+    "luxembourg": {
+      "map": {
+        "url": "https://github.com/librescoot/osm-tiles/releases/download/tiles-20261108T194315Z/tiles_luxembourg.mbtiles",
+        "size": 38928384,
+        "sha256": "76b7b1c33d4e0248ddc0ad4cc7dca3980767322c206636068c52c600fedf50d4",
+        "version": "tiles-20261108T194315Z",
+        "updated_at": "2026-11-08T21:55:01Z"
+      },
+      "routing": {
+        "url": "https://github.com/librescoot/valhalla-tiles/releases/download/tiles-20261107T030124Z/valhalla_tiles_luxembourg.tar",
+        "size": 26716160,
+        "sha256": "9e902b20abd214919aaa9818c0eaf961c94b5ae2d4deb0bc65fa9f08e30e6a7f",
+        "version": "tiles-20261107T030124Z",
+        "updated_at": "2026-11-07T03:10:58Z"
+      }
+    },
+    "mecklenburg-vorpommern": {
+      "map": {
+        "url": "https://github.com/librescoot/osm-tiles/releases/download/tiles-20261108T194315Z/tiles_mecklenburg-vorpommern.mbtiles",
+        "size": 115146752,
+        "sha256": "aeea8112c742d88029f3e317d49a4b68cacec89a160cf1cd462ad8bca01e74a3",
+        "version": "tiles-20261108T194315Z",
+        "updated_at": "2026-11-08T20:43:58Z"
+      },
+      "routing": {
+        "url": "https://github.com/librescoot/valhalla-tiles/releases/download/tiles-20261107T030124Z/valhalla_tiles_mecklenburg-vorpommern.tar",
+        "size": 79984640,
+        "sha256": "4f9ad8a934559b5efa538e239955ea0a58a5aa11045a6d02a3014f9b719e4645",
+        "version": "tiles-20261107T030124Z",
+        "updated_at": "2026-11-07T03:11:08Z"
+      }
+    },
+    "netherlands": {
+      "map": {
+        "url": "https://github.com/librescoot/osm-tiles/releases/download/tiles-20261108T194315Z/tiles_netherlands.mbtiles",
+        "size": 885522432,
+        "sha256": "823c6bc60333cf80e8e8c4272ff153c84b065de56b47fe869783113de9fcd29f",
+        "version": "tiles-20261108T194315Z",
+        "updated_at": "2026-11-08T22:08:30Z"
+      },
+      "routing": {
+        "url": "https://github.com/librescoot/valhalla-tiles/releases/download/tiles-20261107T030124Z/valhalla_tiles_netherlands.tar",
+        "size": 552878080,
+        "sha256": "055629dd3e2bf168229373050abad25e5ee7584523a20a72ad972352bf82dee4",
+        "version": "tiles-20261107T030124Z",
+        "updated_at": "2026-11-07T03:11:41Z"
+      }
+    },
+    "niedersachsen": {
+      "map": {
+        "url": "https://github.com/librescoot/osm-tiles/releases/download/tiles-20261108T194315Z/tiles_niedersachsen.mbtiles",
+        "size": 442171392,
+        "sha256": "063e2912a53132466270435313c66709cf9105d423583a945915dd2055131129",
+        "version": "tiles-20261108T194315Z",
+        "updated_at": "2026-11-08T20:25:32Z"
+      },
+      "routing": {
+        "url": "https://github.com/librescoot/valhalla-tiles/releases/download/tiles-20261107T030124Z/valhalla_tiles_niedersachsen.tar",
+        "size": 357335040,
+        "sha256": "21b641206771692cecea1356555b564f5fc247960a0d8a1c032282aec5e9f197",
+        "version": "tiles-20261107T030124Z",
+        "updated_at": "2026-11-07T03:11:28Z"
+      }
+    },
+    "nordrhein-westfalen": {
+      "map": {
+        "url": "https://github.com/librescoot/osm-tiles/releases/download/tiles-20261108T194315Z/tiles_nordrhein-westfalen.mbtiles",
+        "size": 649789440,
+        "sha256": "8679e67bd3e3f5d85077b04adb4b4dc132684c6832e2d8614f5aff49c290c55a",
+        "version": "tiles-20261108T194315Z",
+        "updated_at": "2026-11-08T22:45:22Z"
+      },
+      "routing": {
+        "url": "https://github.com/librescoot/valhalla-tiles/releases/download/tiles-20261107T030124Z/valhalla_tiles_nordrhein-westfalen.tar",
+        "size": 516925440,
+        "sha256": "a9a615723f3275c1bc330a0ea0db0699b45850d92b0bec7ce57d45eb0e9bd7ba",
+        "version": "tiles-20261107T030124Z",
+        "updated_at": "2026-11-07T03:11:36Z"
+      }
+    },
+    "rheinland-pfalz": {
+      "map": {
+        "url": "https://github.com/librescoot/osm-tiles/releases/download/tiles-20261108T194315Z/tiles_rheinland-pfalz.mbtiles",
+        "size": 215547904,
+        "sha256": "39f04c21bcb19d4b8ac009ab2ec6d6e07475d75f98973d779cc27e8b65d62af7",
+        "version": "tiles-20261108T194315Z",
+        "updated_at": "2026-11-08T23:02:25Z"
+      },
+      "routing": {
+        "url": "https://github.com/librescoot/valhalla-tiles/releases/download/tiles-20261107T030124Z/valhalla_tiles_rheinland-pfalz.tar",
+        "size": 206755840,
+        "sha256": "a9af708c4333cb2fb56115d021a1ee3c2f506876b8b24677f1bef09dbb22c7ea",
+        "version": "tiles-20261107T030124Z",
+        "updated_at": "2026-11-07T03:11:20Z"
+      }
+    },
+    "saarland": {
+      "map": {
+        "url": "https://github.com/librescoot/osm-tiles/releases/download/tiles-20261108T194315Z/tiles_saarland.mbtiles",
+        "size": 44892160,
+        "sha256": "c20e2ea474d18c266ea75b8faf43b08e68efb05af77ed65887d01bb9257c603e",
+        "version": "tiles-20261108T194315Z",
+        "updated_at": "2026-11-08T20:15:33Z"
+      },
+      "routing": {
+        "url": "https://github.com/librescoot/valhalla-tiles/releases/download/tiles-20261107T030124Z/valhalla_tiles_saarland.tar",
+        "size": 30883840,
+        "sha256": "12871e1a832c9cd0f67140b77c8e18f4b6421d69faf3b7113881a8c9e4c7ebcc",
+        "version": "tiles-20261107T030124Z",
+        "updated_at": "2026-11-07T03:10:59Z"
+      }
+    },
+    "sachsen": {
+      "map": {
+        "url": "https://github.com/librescoot/osm-tiles/releases/download/tiles-20261108T194315Z/tiles_sachsen.mbtiles",
+        "size": 187367424,
+        "sha256": "01082c1bf9dc693562d352f2e36c92385d9afe3d8e2f73b42e8993298a8919cd",
+        "version": "tiles-20261108T194315Z",
+        "updated_at": "2026-11-08T21:14:50Z"
+      },
+      "routing": {
+        "url": "https://github.com/librescoot/valhalla-tiles/releases/download/tiles-20261107T030124Z/valhalla_tiles_sachsen.tar",
+        "size": 193587200,
+        "sha256": "51dcda92d181dc17f339a297601418192e0ab7bcc290c5c1d7e1841d6c19cee5",
+        "version": "tiles-20261107T030124Z",
+        "updated_at": "2026-11-07T03:11:21Z"
+      }
+    },
+    "sachsen-anhalt": {
+      "map": {
+        "url": "https://github.com/librescoot/osm-tiles/releases/download/tiles-20261108T194315Z/tiles_sachsen-anhalt.mbtiles",
+        "size": 143065088,
+        "sha256": "c0744ec56b05a8316fc4814b7437d402a0c4e165cc4222cf69759bb6034f0f02",
+        "version": "tiles-20261108T194315Z",
+        "updated_at": "2026-11-08T22:17:34Z"
+      },
+      "routing": {
+        "url": "https://github.com/librescoot/valhalla-tiles/releases/download/tiles-20261107T030124Z/valhalla_tiles_sachsen-anhalt.tar",
+        "size": 108840960,
+        "sha256": "b850b927583014a71f6ac9f36f7c62a98b9c909501a661a4b6b88fd16a4bb7b9",
+        "version": "tiles-20261107T030124Z",
+        "updated_at": "2026-11-07T03:11:12Z"
+      }
+    },
+    "schleswig-holstein": {
+      "map": {
+        "url": "https://github.com/librescoot/osm-tiles/releases/download/tiles-20261108T194315Z/tiles_schleswig-holstein.mbtiles",
+        "size": 138412032,
+        "sha256": "a4d7db371d1f597cf7ff64ba42176597df662185af54d9c2186e68ddb70b125f",
+        "version": "tiles-20261108T194315Z",
+        "updated_at": "2026-11-08T23:11:38Z"
+      },
+      "routing": {
+        "url": "https://github.com/librescoot/valhalla-tiles/releases/download/tiles-20261107T030124Z/valhalla_tiles_schleswig-holstein.tar",
+        "size": 106260480,
+        "sha256": "665f6e35bf9d46ae4a7922ecebd2e6abc7a5e8886bcfb05bdc39051669d43d61",
+        "version": "tiles-20261107T030124Z",
+        "updated_at": "2026-11-07T03:11:11Z"
+      }
+    },
+    "thueringen": {
+      "map": {
+        "url": "https://github.com/librescoot/osm-tiles/releases/download/tiles-20261108T194315Z/tiles_thueringen.mbtiles",
+        "size": 126091264,
+        "sha256": "caed630e7c721e71582aee87ed1810713a85c8c3b8400c2733551fc3586ae57b",
+        "version": "tiles-20261108T194315Z",
+        "updated_at": "2026-11-08T20:35:21Z"
+      },
+      "routing": {
+        "url": "https://github.com/librescoot/valhalla-tiles/releases/download/tiles-20261107T030124Z/valhalla_tiles_thueringen.tar",
+        "size": 117544960,
+        "sha256": "ab795e083b4ef32753ad14b3ef9b93e1d348fbd9062825e32914fc562c8cab9a",
+        "version": "tiles-20261107T030124Z",
+        "updated_at": "2026-11-07T03:11:13Z"
+      }
+    },
+    "vienna": {
+      "map": {
+        "url": "https://github.com/librescoot/osm-tiles/releases/download/tiles-20261108T194315Z/tiles_vienna.mbtiles",
+        "size": 39387136,
+        "sha256": "27544ab78f1379237b032c244356d7293e552f9ebc254f0d95250dd70e797598",
+        "version": "tiles-20261108T194315Z",
+        "updated_at": "2026-11-08T23:24:38Z"
+      },
+      "routing": {
+        "url": "https://github.com/librescoot/valhalla-tiles/releases/download/tiles-20261107T030124Z/valhalla_tiles_vienna.tar",
+        "size": 33300480,
+        "sha256": "837d9e8a5ae004af00b945df2d3a0db3660faca36e2c423cff77cea3f321fab4",
+        "version": "tiles-20261107T030124Z",
+        "updated_at": "2026-11-07T03:11:00Z"
+      }
+    },
+    "zurich": {
+      "map": {
+        "url": "https://github.com/librescoot/osm-tiles/releases/download/tiles-20261108T194315Z/tiles_zurich.mbtiles",
+        "size": 97255424,
+        "sha256": "98734360f25f6d1d841f9fcc04eae082bf71f8af811346edb8e04270ce5960c5",
+        "version": "tiles-20261108T194315Z",
+        "updated_at": "2026-11-08T21:03:01Z"
+      },
+      "routing": {
+        "url": "https://github.com/librescoot/valhalla-tiles/releases/download/tiles-20261107T030124Z/valhalla_tiles_zurich.tar",
+        "size": 117882880,
+        "sha256": "aaeff308474bbf4f6aabb75e18ed379b5cccb99157e09079c210e355df56828d",
+        "version": "tiles-20261107T030124Z",
+        "updated_at": "2026-11-07T03:11:13Z"
+      }
+    }
+  }
+}

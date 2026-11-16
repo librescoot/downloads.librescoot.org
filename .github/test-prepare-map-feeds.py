@@ -41,6 +41,15 @@ class PrepareMapFeedsTest(unittest.TestCase):
         self.assertEqual(result['osm-tiles.json'][0]['sha256'], 'c' * 64)
         self.assertEqual(result['valhalla-tiles.json'][0]['sha256'], 'b' * 64)
 
+    def test_unattested_new_asset_keeps_attested_pinned_full_asset(self):
+        self.attestations['assets']['c' * 64] = {
+            'region': 'graz', 'kind': 'map', 'format': 'mbtiles-mvt-v1',
+            'requires': ['map.format.mbtiles-mvt-v1']}
+        del self.attestations['assets']['a' * 64]
+        result = feeds.prepare(self.current, self.attestations, self.pins)
+        self.assertEqual(result['v2/maps-routing.json']['regions']['graz']['map']['sha256'], 'c' * 64)
+        self.assertEqual(result['maps-routing.json']['regions']['graz']['map']['sha256'], 'c' * 64)
+
     def test_partially_attested_region_refuses_publication(self):
         del self.attestations['assets']['b' * 64]
         with self.assertRaisesRegex(ValueError, 'fully attest every region'):

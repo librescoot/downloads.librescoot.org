@@ -20,10 +20,17 @@ boundary = load("legacy_map_boundary", "build-legacy-map-boundary.py")
 def prepare(current, attestations, pins):
     v2 = producer.build(current, attestations)
     legacy = boundary.build(current, pins)
-    if not v2["regions"] or any(not region.get("map") or not region.get("routing")
-                                for region in v2["regions"].values()):
-        raise ValueError("v2 map index must fully attest every region")
-    return {**legacy, "v2/maps-routing.json": v2}
+    policies = attestations['assets']
+    if not v2['regions']:
+        raise ValueError('v2 map index must fully attest every region')
+    for slug, region in v2['regions'].items():
+        for kind in ('map', 'routing'):
+            if region[kind] is None:
+                pinned = legacy['maps-routing.json']['regions'][slug][kind]
+                region[kind] = producer.describe(pinned, policies, slug, kind)
+            if region[kind] is None:
+                raise ValueError(f'{slug}: v2 map index must fully attest every region')
+    return {**legacy, 'v2/maps-routing.json': v2}
 
 
 def main():
