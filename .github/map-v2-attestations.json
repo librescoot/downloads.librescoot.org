@@ -400,6 +400,231 @@
       "requires": [
         "routing.format.valhalla-3.6.3"
       ]
+    },
+    "097d88dfae08edd68a83becaca5d227e83c31de50d5bca703f8f9811e71957fb": {
+      "region": "alsace",
+      "kind": "routing-compressed",
+      "format": "zstd",
+      "requires": [
+        "routing-compressed.format.zstd"
+      ],
+      "target_sha256": "3c45a06620b63413429c1797be463a8fba64d5a62171e39455fbe1925d56814a"
+    },
+    "bfe9a99c0f3b0eda5791dea29cca282c86539023bd2531f28c31b00f5f57aaad": {
+      "region": "baden-wuerttemberg",
+      "kind": "routing-compressed",
+      "format": "zstd",
+      "requires": [
+        "routing-compressed.format.zstd"
+      ],
+      "target_sha256": "dfdd6a4fa9c0c3125b71a478da439a0b514fa07da8adf76fc4a35c60249500c5"
+    },
+    "cc0b67c1411a187bb36cb740410e809f75084b2f50c795834cd8ca34228b88b5": {
+      "region": "bayern",
+      "kind": "routing-compressed",
+      "format": "zstd",
+      "requires": [
+        "routing-compressed.format.zstd"
+      ],
+      "target_sha256": "45191e3662aa38bc45b1c2044d84ec3045c75fe3cc96787ce00c1768fe094f06"
+    },
+    "a202a482807a27d06a9e257e9324dda37b4b877319846562500a04a6d271713b": {
+      "region": "belgium",
+      "kind": "routing-compressed",
+      "format": "zstd",
+      "requires": [
+        "routing-compressed.format.zstd"
+      ],
+      "target_sha256": "2a6993225d3e28c789c1f93ec8c0fee8d99070b845488c5565e82b9f2c536f61"
+    },
+    "71db4de469028714a2e30f8d737322724967815419fa7bdc52843f3547683b39": {
+      "region": "berlin_brandenburg",
+      "kind": "routing-compressed",
+      "format": "zstd",
+      "requires": [
+        "routing-compressed.format.zstd"
+      ],
+      "target_sha256": "cfc8b7f7c7ffd0291b0b3cda716b500c58600990ddaedbb199f794c275994a4b"
+    },
+    "ffe92652ec8c8b5e9611247806bfd0ed4b1de843b879bd030bb2bf545287620a": {
+      "region": "bremen",
+      "kind": "routing-compressed",
+      "format": "zstd",
+      "requires": [
+        "routing-compressed.format.zstd"
+      ],
+      "target_sha256": "9abbbb59860049bdfcbe93a664c7f3f8f063072c5136ffc925fbe90a2f89aeab"
+    },
+    "293562d2b9b3ca37085a2edc9a589a6c03a6c65ed6adc1b0dcabdc9cf2f9c89d": {
+      "region": "graz",
+      "kind": "routing-compressed",
+      "format": "zstd",
+      "requires": [
+        "routing-compressed.format.zstd"
+      ],
+      "target_sha256": "8a4fb53d8c9616076235052597583e3b4cf08509ad23d0cf4a67bb1f403636cb"
+    },
+    "428aea2d991c6a5e8a73aaf0acc152d5d5a1fbd08cebfc65fe1287609384bf87": {
+      "region": "hamburg",
+      "kind": "routing-compressed",
+      "format": "zstd",
+      "requires": [
+        "routing-compressed.format.zstd"
+      ],
+      "target_sha256": "a91387bd2e59afd93495f781d0327ed8bf2340468f3079cb0596319850f8cd16"
+    },
+    "2372314a59fb15d634e3154921b39f06948f36bb3ad1088cf91dc53ee9501539": {
+      "region": "hessen",
+      "kind": "routing-compressed",
+      "format": "zstd",
+      "requires": [
+        "routing-compressed.format.zstd"
+      ],
+      "target_sha256": "f811578eda698ef3053810a530b4bb6f27ac59916ccd3bbf405084e6bbd8a2e8"
+    },
+    "b70b12ba4bdc8063d2f9e44818197df8a068229886706f9553bef9f69dfef667": {
+      "region": "ile-de-france",
+      "kind": "routing-compressed",
+      "format": "zstd",
+      "requires": [
+        "routing-compressed.format.zstd"
+      ],
+      "target_sha256": "2714895a66edc517f1f9dd9ec5a8e58e5f8d07412c5b5c190995bbea16419af5"
+    },
+    "816cbe5c3faceb2f8f99204f3175f8ca516509427b0ffc58ea4fe98ea9776299": {
+      "region": "islas-baleares",
+      "kind": "routing-compressed",
+      "format": "zstd",
+      "requires": [
+        "routing-compressed.format.zstd"
+      ],
+      "target_sha256": "7e665666b99d850ff325ffc7379e56e1e63258b2b4cd6c4817623b1e670841ed"
+    },
+    "487150f92ed34a8f875223fde154cb858178701d69dfb697dd1f28cd51713f4c": {
+      "region": "italy-nord-ovest",
+      "kind": "routing-compressed",
+      "format": "zstd",
+      "requires": [
+        "routing-compressed.format.zstd"
+      ],
+      "target_sha256": "492801a9f0da5e5f367c7b2ae7c18d0cb327137b551cf2dc1ccaa341cc851ea7"
+    },
+    "76d3c8b618194d5753c941114008833d34fae01dedb6ea1ef01bfaed12e91411": {
+      "region": "luxembourg",
+      "kind": "routing-compressed",
+      "format": "zstd",
+      "requires": [
+        "routing-compressed.format.zstd"
+      ],
+      "target_sha256": "9e902b20abd214919aaa9818c0eaf961c94b5ae2d4deb0bc65fa9f08e30e6a7f"
+    },
+    "88b593bd7fe4b454978df6273df1de1b08ef54934a5a79030350acd8feda31f6": {
+      "region": "mecklenburg-vorpommern",
+      "kind": "routing-compressed",
+      "format": "zstd",
+      "requires": [
+        "routing-compressed.format.zstd"
+      ],
+      "target_sha256": "4f9ad8a934559b5efa538e239955ea0a58a5aa11045a6d02a3014f9b719e4645"
+    },
+    "e92ca270e9a3b1c1f0bf94ed1dc691829bd1186a90400ada340122f8a8141000": {
+      "region": "netherlands",
+      "kind": "routing-compressed",
+      "format": "zstd",
+      "requires": [
+        "routing-compressed.format.zstd"
+      ],
+      "target_sha256": "055629dd3e2bf168229373050abad25e5ee7584523a20a72ad972352bf82dee4"
+    },
+    "1565367cb2af94cdccba3bc23551df0dde25fbfec9138b9b86a1358066649b60": {
+      "region": "niedersachsen",
+      "kind": "routing-compressed",
+      "format": "zstd",
+      "requires": [
+        "routing-compressed.format.zstd"
+      ],
+      "target_sha256": "21b641206771692cecea1356555b564f5fc247960a0d8a1c032282aec5e9f197"
+    },
+    "89ef145d1b504d8cd1d81a8be6817c14ddf80fc0f50ee0d15cb63cc380d1921f": {
+      "region": "nordrhein-westfalen",
+      "kind": "routing-compressed",
+      "format": "zstd",
+      "requires": [
+        "routing-compressed.format.zstd"
+      ],
+      "target_sha256": "a9a615723f3275c1bc330a0ea0db0699b45850d92b0bec7ce57d45eb0e9bd7ba"
+    },
+    "0fba1c2e222772d32876867227e2c2f126d1509c452dfa9e642ed1cfd7ff5233": {
+      "region": "rheinland-pfalz",
+      "kind": "routing-compressed",
+      "format": "zstd",
+      "requires": [
+        "routing-compressed.format.zstd"
+      ],
+      "target_sha256": "a9af708c4333cb2fb56115d021a1ee3c2f506876b8b24677f1bef09dbb22c7ea"
+    },
+    "fe4453400f77eee607193a76125f0899622e6ef17071dc0192d6bd75864a0bd7": {
+      "region": "saarland",
+      "kind": "routing-compressed",
+      "format": "zstd",
+      "requires": [
+        "routing-compressed.format.zstd"
+      ],
+      "target_sha256": "12871e1a832c9cd0f67140b77c8e18f4b6421d69faf3b7113881a8c9e4c7ebcc"
+    },
+    "b8d28553c5ca57581deb5746b3193e4bfb3544d12243a234ea6f06dab6a8c355": {
+      "region": "sachsen",
+      "kind": "routing-compressed",
+      "format": "zstd",
+      "requires": [
+        "routing-compressed.format.zstd"
+      ],
+      "target_sha256": "51dcda92d181dc17f339a297601418192e0ab7bcc290c5c1d7e1841d6c19cee5"
+    },
+    "79b7c7034b04e59bd7ede741641b77bac5fbbfa757e6b4114fb761874bede47a": {
+      "region": "sachsen-anhalt",
+      "kind": "routing-compressed",
+      "format": "zstd",
+      "requires": [
+        "routing-compressed.format.zstd"
+      ],
+      "target_sha256": "b850b927583014a71f6ac9f36f7c62a98b9c909501a661a4b6b88fd16a4bb7b9"
+    },
+    "9e79caf0f2410e54a4b57b7f7312fa6df91567ad94adb8d0dd26d1cefad127a2": {
+      "region": "schleswig-holstein",
+      "kind": "routing-compressed",
+      "format": "zstd",
+      "requires": [
+        "routing-compressed.format.zstd"
+      ],
+      "target_sha256": "665f6e35bf9d46ae4a7922ecebd2e6abc7a5e8886bcfb05bdc39051669d43d61"
+    },
+    "f8a6ff7c39abffb6199e753271ce70b8173892a64acda05c9b2f67ca57ecbf5a": {
+      "region": "thueringen",
+      "kind": "routing-compressed",
+      "format": "zstd",
+      "requires": [
+        "routing-compressed.format.zstd"
+      ],
+      "target_sha256": "ab795e083b4ef32753ad14b3ef9b93e1d348fbd9062825e32914fc562c8cab9a"
+    },
+    "ab351780b06003d260d037bbf061183c6a49fcdf4eb3a4746f6a73bed500d959": {
+      "region": "vienna",
+      "kind": "routing-compressed",
+      "format": "zstd",
+      "requires": [
+        "routing-compressed.format.zstd"
+      ],
+      "target_sha256": "837d9e8a5ae004af00b945df2d3a0db3660faca36e2c423cff77cea3f321fab4"
+    },
+    "9241b9a9bc44c97e661c61611c5c6cedf3a1e7c33709f939b2e04f026a1e2f9e": {
+      "region": "zurich",
+      "kind": "routing-compressed",
+      "format": "zstd",
+      "requires": [
+        "routing-compressed.format.zstd"
+      ],
+      "target_sha256": "aaeff308474bbf4f6aabb75e18ed379b5cccb99157e09079c210e355df56828d"
     }
   }
 }
