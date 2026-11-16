@@ -3,6 +3,9 @@
 
 import importlib.util
 import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError
+from io import BytesIO
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -87,6 +90,18 @@ class RetentionTest(unittest.TestCase):
         v2['regions']['alsace']['map']['deltas'] = [{'sha256': 'a' * 64}]
         with self.assertRaises(ValueError):
             module.live_urls('osm-tiles', [{'url': url}], manifest, legacy, v2)
+
+    def test_transient_site_errors_retry_but_missing_v2_is_not_retried(self):
+        unavailable = HTTPError('https://example.test', 503, 'unavailable', {}, None)
+        missing = HTTPError('https://example.test', 404, 'missing', {}, None)
+        with patch.object(module.urllib.request, 'urlopen', side_effect=[unavailable, BytesIO(b'{"ok":true}')]) as request, \
+             patch.object(module.time, 'sleep'):
+            self.assertEqual(module.fetch_json('https://example.test'), {'ok': True})
+            self.assertEqual(request.call_count, 2)
+        with patch.object(module.urllib.request, 'urlopen', side_effect=missing) as request:
+            with self.assertRaises(HTTPError):
+                module.fetch_json('https://example.test')
+            self.assertEqual(request.call_count, 1)
 
     def test_fixed_latest_is_never_a_candidate(self):
         old = release("latest", 90, asset("valhalla_tiles_alsace.tar", "latest"))
