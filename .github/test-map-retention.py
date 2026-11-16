@@ -62,6 +62,16 @@ class RetentionTest(unittest.TestCase):
             module.live_urls("osm-tiles", [{"url": url}], manifest,
                              {"alsace": {"map": {"url": "https://example.invalid/stale"}}})
 
+    def test_deltas_exist_in_region_indexes_but_not_flat_listing(self):
+        url = asset('tiles_alsace.mbtiles', 'tiles-old')['browser_download_url']
+        delta = 'https://example.invalid/map.hdelta'
+        entry = {'url': url, 'deltas': [{'url': delta}]}
+        manifest = {'version': 1, 'regions': {'alsace': {'map': entry}}}
+        legacy = {'alsace': {'map': entry}}
+        self.assertEqual(module.live_urls('osm-tiles', [{'url': url}], manifest, legacy), {url, delta})
+        with self.assertRaises(ValueError):
+            module.live_urls('osm-tiles', [{'url': url}], manifest, {'alsace': {'map': {'url': url}}})
+
     def test_v2_assets_and_derivatives_are_retained_alongside_legacy(self):
         url = asset('tiles_alsace.mbtiles', 'tiles-old')['browser_download_url']
         newer = asset('tiles_alsace.mbtiles', 'tiles-new')['browser_download_url']

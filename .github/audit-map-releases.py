@@ -49,12 +49,13 @@ def live_urls(repo, listing, manifest, legacy, v2=None):
     if len(flat) != len(listing):
         raise ValueError(f"duplicate asset URL in {repo} index")
     selected = set()
+    derivatives = set()
     for region in regions.values():
         if repo == "osm-tiles":
             if region.get("map"):
                 selected.add(region["map"]["url"])
                 for delta in region["map"].get("deltas", []):
-                    selected.add(delta["url"])
+                    derivatives.add(delta["url"])
         else:
             routing = region.get("routing")
             if routing:
@@ -62,7 +63,7 @@ def live_urls(repo, listing, manifest, legacy, v2=None):
                 if routing.get("compressed"):
                     selected.add(routing["compressed"]["url"])
                 for delta in routing.get("deltas", []):
-                    selected.add(delta["url"])
+                    derivatives.add(delta["url"])
     if flat != selected:
         raise ValueError(f"flat and maps-routing indexes disagree for {repo}")
     if not isinstance(legacy, dict) or not legacy:
@@ -76,8 +77,9 @@ def live_urls(repo, listing, manifest, legacy, v2=None):
                 old.add(entry["compressed"]["url"])
             for delta in entry.get("deltas", []):
                 old.add(delta["url"])
-    if flat != old:
-        raise ValueError(f"flat and legacy tiles indexes disagree for {repo}")
+    if flat | derivatives != old:
+        raise ValueError(f"maps-routing and legacy tiles indexes disagree for {repo}")
+    flat |= derivatives
     if v2 is not None:
         if v2.get('version') != 2 or not isinstance(v2.get('regions'), dict) or not v2['regions']:
             raise ValueError('invalid v2 maps-routing index')
