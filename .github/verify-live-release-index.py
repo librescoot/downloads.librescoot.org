@@ -47,22 +47,27 @@ def verify(base_url, expected_digests, fetch):
         if hashlib.sha256(v2_manifest).hexdigest() != expected_digests["v2_latest"]:
             raise ValueError("live v2 latest.json differs from the built manifest")
         v2_latest = json.loads(v2_manifest)
+        pinned = {}
         if expected_digests.get("v2_bridge"):
             bridge_data = fetch(f"{base_url}/releases/v2/bridge.json")
             if hashlib.sha256(bridge_data).hexdigest() != expected_digests["v2_bridge"]:
                 raise ValueError("live v2 bridge.json differs from the built index")
             bridges = json.loads(bridge_data)
-            if bridges.get("version") != 1 or any(bridges.get("bridges", {}).get(c) != latest.get(c) for c in ("stable", "testing", "nightly")):
+            pinned = bridges.get("bridges")
+            if (bridges.get("version") != 1 or not isinstance(pinned, dict) or
+                    not {"stable", "testing"} <= pinned.keys() <= {"stable", "testing", "nightly"} or
+                    any(not isinstance(item, dict) or item != latest.get(c) for c, item in pinned.items())):
                 raise ValueError("live v2 bridge identities differ from the legacy manifest")
-        elif without_ota(v2_latest) != latest:
-            raise ValueError("v2 without bridge pins must mirror legacy")
+        if ({c: value for c, value in without_ota(v2_latest).items() if c not in pinned} !=
+                {c: value for c, value in latest.items() if c not in pinned}):
+            raise ValueError("v2 latest without bridge pins must mirror legacy for unpinned entries")
         tags = []
         for channel in ("stable", "testing", "nightly"):
             data = fetch(f"{base_url}/releases/v2/{channel}.json")
             if hashlib.sha256(data).hexdigest() != expected_digests[f"v2_{channel}"]:
                 raise ValueError(f"live v2 {channel}.json differs from the built index")
             entries = json.loads(data)
-            if not expected_digests.get("v2_bridge") and without_ota(entries) != legacy_indexes[channel]:
+            if channel not in pinned and without_ota(entries) != legacy_indexes[channel]:
                 raise ValueError(f"v2 {channel} without bridge pins must mirror legacy")
             release = v2_latest.get(channel)
             if release is None:

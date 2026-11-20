@@ -53,6 +53,34 @@ class TransitionTest(unittest.TestCase):
         self.assertEqual(latest['bootstrap'], {'tag_name': 'v1.3.0'})
         self.assertEqual((self.indexes, self.latest), before)
 
+    def test_cli_freezes_stable_and_testing_but_nightly_keeps_moving(self):
+        with tempfile.TemporaryDirectory() as root:
+            out = Path(root)
+            pins = {c: TAGS[c] for c in ('stable', 'testing')}
+            for channel in pins:
+                (out / f'bridge-{channel}.json').write_text(json.dumps(self.bridges[channel]))
+            for day in (16, 17):
+                for channel in TAGS:
+                    new = entry(f'{channel}-new-{day}', f'2026-11-{day}T00:00:00Z')
+                    self.indexes[channel].insert(0, new)
+                    self.latest[channel] = new
+                    (out / f'{channel}.json').write_text(json.dumps(self.indexes[channel]))
+                (out / 'latest.json').write_text(json.dumps(self.latest))
+                subprocess.run(['python3', str(path), str(out), str(out), *pins.values(), ''], check=True)
+                legacy = json.loads((out / 'latest.json').read_text())
+                self.assertEqual(json.loads((out / 'v2/latest.json').read_text()), self.latest)
+                self.assertEqual(legacy['nightly'], self.latest['nightly'])
+                self.assertEqual(json.loads((out / 'nightly.json').read_text()), self.indexes['nightly'])
+                self.assertEqual(json.loads((out / 'v2/nightly.json').read_text()), self.indexes['nightly'])
+                manifest = json.loads((out / 'v2/bridge.json').read_text())
+                self.assertEqual({c: r['tag_name'] for c, r in manifest['bridges'].items()}, pins)
+                for channel in pins:
+                    self.assertEqual(legacy[channel]['tag_name'], pins[channel])
+                    entries = json.loads((out / f'{channel}.json').read_text())
+                    self.assertEqual([r['tag_name'] for r in entries], [pins[channel], f'{channel}-old'])
+                    entries_v2 = json.loads((out / 'v2' / f'{channel}.json').read_text())
+                    self.assertEqual(entries_v2[0], self.latest[channel])
+
     def test_bridge_survives_falling_out_of_latest_30(self):
         self.indexes['nightly'] = [entry('nightly-future', '2026-12-20T00:00:00Z')]
         legacy, _ = index.transition(self.indexes, self.latest, self.bridges, TAGS)
@@ -116,6 +144,9 @@ class TransitionTest(unittest.TestCase):
         zstd_release = [{'assets': [{'name': 'librescoot-v1.5.0.ota-zstd.json'}]}]
         cases = [(gzip_only, {}, 0), (zstd_release, {}, 1),
                  (gzip_only, {'STABLE_BRIDGE_TAG': 'v1.4.3'}, 1),
+                 (gzip_only, {'NIGHTLY_BRIDGE_TAG': TAGS['nightly']}, 1),
+                 (gzip_only, {'STABLE_BRIDGE_TAG': TAGS['stable'], 'TESTING_BRIDGE_TAG': TAGS['testing']}, 0),
+                 (zstd_release, {'STABLE_BRIDGE_TAG': TAGS['stable'], 'TESTING_BRIDGE_TAG': TAGS['testing']}, 1),
                  (zstd_release, {'STABLE_BRIDGE_TAG': TAGS['stable'], 'TESTING_BRIDGE_TAG': TAGS['testing'],
                                  'NIGHTLY_BRIDGE_TAG': TAGS['nightly']}, 0)]
         for releases, env, expected in cases:

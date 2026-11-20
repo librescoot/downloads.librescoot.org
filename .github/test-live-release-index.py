@@ -46,6 +46,30 @@ class LiveReleaseIndexTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'v2 nightly.json'):
             self.verify()
 
+    def test_partial_split_requires_nightly_to_mirror_legacy(self):
+        v2 = {**self.latest, 'stable': {'tag_name': 'v1.4.4'},
+              'testing': {'tag_name': 'testing-20261120T100000'}}
+        pinned = {c: self.latest[c] for c in ('stable', 'testing')}
+
+        def write(name, value):
+            data = json.dumps(value).encode()
+            self.files[f'/releases/v2/{name}.json'] = data
+            self.digests[f'v2_{name}'] = hashlib.sha256(data).hexdigest()
+
+        write('bridge', {'version': 1, 'bridges': pinned})
+        write('latest', v2)
+        for channel, release in v2.items():
+            write(channel, [release])
+        html = ' '.join(release['tag_name'] for release in v2.values()).encode()
+        self.files.update({'/': html, '/en/': html})
+        self.assertEqual(self.verify(), [r['tag_name'] for r in v2.values()])
+        write('nightly', [v2['nightly'], {'tag_name': 'nightly-v2-only'}])
+        with self.assertRaisesRegex(ValueError, 'v2 nightly.*must mirror legacy'):
+            self.verify()
+        write('latest', {**v2, 'nightly': {'tag_name': 'next-nightly'}})
+        with self.assertRaisesRegex(ValueError, 'v2 latest.*must mirror legacy'):
+            self.verify()
+
     def test_v2_mirror_without_qualified_bridges(self):
         for name in ('latest', 'stable', 'testing', 'nightly'):
             self.files[f'/releases/v2/{name}.json'] = self.files[f'/releases/{name}.json']

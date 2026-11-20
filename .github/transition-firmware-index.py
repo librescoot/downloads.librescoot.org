@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Split existing firmware indexes at three verified channel bridge releases."""
+"""Split firmware indexes at the configured channel bridges."""
 import json
 import re
 import sys
@@ -51,25 +51,30 @@ def validate_bridge(channel, bridge, tag):
 
 
 def transition(indexes, latest, bridges, tags):
-    if set(indexes) != set(CHANNELS) or set(bridges) != set(CHANNELS) or set(tags) != set(CHANNELS):
-        raise ValueError("all three channel indexes and bridge pins are required")
-    anchors = {c: validate_bridge(c, bridges[c], tags[c]) for c in CHANNELS}
+    if (set(indexes) != set(CHANNELS) or set(bridges) != set(tags) or
+            not {"stable", "testing"} <= set(tags) <= set(CHANNELS)):
+        raise ValueError("stable and testing bridge pins are required; nightly is optional")
+    anchors = {c: validate_bridge(c, bridges[c], tags[c]) for c in tags}
     legacy = {}
     for channel in CHANNELS:
         entries = indexes[channel]
         if not isinstance(entries, list):
             raise ValueError(f"{channel}: index must be a list")
-        # The bridge is fetched by exact tag and survives the ordinary 30-entry
-        # index window. Only older releases can be delta hops in the legacy feed.
-        older = [r for r in entries if r.get("tag_name") != tags[channel] and
-                 isinstance(r.get("published_at"), str) and r["published_at"] < anchors[channel]["published_at"]]
-        legacy[channel] = [anchors[channel], *older][:30]
+        if channel in anchors:
+            # The exact bridge survives the rolling window; only older entries
+            # can remain as legacy delta hops.
+            anchor = anchors[channel]
+            older = [r for r in entries if r.get("tag_name") != tags[channel] and
+                     isinstance(r.get("published_at"), str) and r["published_at"] < anchor["published_at"]]
+            legacy[channel] = [anchor, *older][:30]
+        else:
+            legacy[channel] = entries
         if any(any(a.get("name", "").endswith(".ota-zstd.json") for a in r.get("assets", [])) for r in legacy[channel]):
             raise ValueError(f"{channel}: zstd-only release would be exposed on the legacy feed")
     if not isinstance(latest, dict) or not isinstance(latest.get("bootstrap"), dict):
         raise ValueError("latest index has no bootstrap release")
     legacy_latest = dict(latest)
-    legacy_latest.update({c: legacy[c][0] for c in CHANNELS})
+    legacy_latest.update(anchors)
     return legacy, legacy_latest
 
 
@@ -78,26 +83,26 @@ def main():
         raise SystemExit("usage: transition-firmware-index.py OUTDIR BRIDGE_DIR STABLE_BRIDGE TESTING_BRIDGE NIGHTLY_BRIDGE")
     out = Path(sys.argv[1])
     bridge_dir = Path(sys.argv[2])
-    tags = dict(zip(CHANNELS, sys.argv[3:]))
+    tags = {c: tag for c, tag in zip(CHANNELS, sys.argv[3:]) if tag}
     indexes = {c: json.loads((out / f"{c}.json").read_text()) for c in CHANNELS}
     latest = json.loads((out / "latest.json").read_text())
-    bridges = {c: json.loads((bridge_dir / f"bridge-{c}.json").read_text()) for c in CHANNELS}
+    bridges = {c: json.loads((bridge_dir / f"bridge-{c}.json").read_text()) for c in tags}
     legacy, legacy_latest = transition(indexes, latest, bridges, tags)
     v2 = out / "v2"
     v2.mkdir(exist_ok=True)
     for channel in CHANNELS:
-        entries = indexes[channel]
-        positions = [i for i, release in enumerate(entries) if release.get("tag_name") == tags[channel]]
-        if len(positions) > 1:
-            raise ValueError(f"{channel}: duplicate bridge in v2 history")
-        v2_entries = list(entries)
-        if positions:
-            v2_entries[positions[0]] = legacy[channel][0]
-        else:
-            v2_entries.append(legacy[channel][0])
+        v2_entries = list(indexes[channel])
+        if channel in tags:
+            positions = [i for i, release in enumerate(v2_entries) if release.get("tag_name") == tags[channel]]
+            if len(positions) > 1:
+                raise ValueError(f"{channel}: duplicate bridge in v2 history")
+            if positions:
+                v2_entries[positions[0]] = legacy[channel][0]
+            else:
+                v2_entries.append(legacy[channel][0])
         (v2 / f"{channel}.json").write_text(json.dumps(v2_entries, indent=2) + "\n")
     (v2 / "latest.json").write_text(json.dumps(latest, indent=2) + "\n")
-    (v2 / "bridge.json").write_text(json.dumps({"version": 1, "bridges": {c: legacy[c][0] for c in CHANNELS}}, indent=2) + "\n")
+    (v2 / "bridge.json").write_text(json.dumps({"version": 1, "bridges": {c: legacy[c][0] for c in tags}}, indent=2) + "\n")
     for channel in CHANNELS:
         (out / f"{channel}.json").write_text(json.dumps(legacy[channel], indent=2) + "\n")
     (out / "latest.json").write_text(json.dumps(legacy_latest, indent=2) + "\n")

@@ -219,8 +219,7 @@ jq -n \
 ' > "${OUTDIR}/latest.json"
 echo "latest.json: combined latest-per-channel manifest written"
 
-# No split is activated until all immutable, qualified bridge releases are
-# explicitly configured. A partial configuration must never publish a feed.
+# Verify bridge configuration before publishing any firmware indexes.
 STABLE_BRIDGE_TAG="${STABLE_BRIDGE_TAG:-}"
 TESTING_BRIDGE_TAG="${TESTING_BRIDGE_TAG:-}"
 NIGHTLY_BRIDGE_TAG="${NIGHTLY_BRIDGE_TAG:-}"
@@ -228,10 +227,6 @@ NIGHTLY_BRIDGE_TAG="${NIGHTLY_BRIDGE_TAG:-}"
 # republish it to the legacy feed on the next automated site deployment.
 printf '%s\n' "$all_releases" | STABLE_BRIDGE_TAG="$STABLE_BRIDGE_TAG" TESTING_BRIDGE_TAG="$TESTING_BRIDGE_TAG" \
   NIGHTLY_BRIDGE_TAG="$NIGHTLY_BRIDGE_TAG" bash "$(dirname "${BASH_SOURCE[0]}")/check-ota-bridge-config.sh"
-# Bridge clients select v2 immediately after commit. Publish a mirror while
-# all releases are still gzip, before any channel bridge has been qualified.
-STABLE_BRIDGE_TAG="$STABLE_BRIDGE_TAG" TESTING_BRIDGE_TAG="$TESTING_BRIDGE_TAG" \
-  NIGHTLY_BRIDGE_TAG="$NIGHTLY_BRIDGE_TAG" bash "$(dirname "${BASH_SOURCE[0]}")/prepare-v2-mirror.sh" "$OUTDIR"
 if [ -n "$STABLE_BRIDGE_TAG$TESTING_BRIDGE_TAG$NIGHTLY_BRIDGE_TAG" ]; then
   for channel in stable testing nightly; do
     case "$channel" in
@@ -239,11 +234,14 @@ if [ -n "$STABLE_BRIDGE_TAG$TESTING_BRIDGE_TAG$NIGHTLY_BRIDGE_TAG" ]; then
       testing) tag=$TESTING_BRIDGE_TAG ;;
       nightly) tag=$NIGHTLY_BRIDGE_TAG ;;
     esac
+    [ -n "$tag" ] || continue
     gh_api "${API_URL}/tags/${tag}" > "$map_releases/bridge-${channel}.json"
   done
   python3 "$(dirname "${BASH_SOURCE[0]}")/transition-firmware-index.py" \
     "$OUTDIR" "$map_releases" "$STABLE_BRIDGE_TAG" "$TESTING_BRIDGE_TAG" "$NIGHTLY_BRIDGE_TAG"
-  echo "Firmware indexes split at the three pinned bridge releases"
+  echo "Firmware indexes split at the configured bridge releases"
+else
+  bash "$(dirname "${BASH_SOURCE[0]}")/prepare-v2-mirror.sh" "$OUTDIR"
 fi
 python3 "$(dirname "${BASH_SOURCE[0]}")/annotate-ota-v2.py" \
   "$OUTDIR/v2" "$(dirname "${BASH_SOURCE[0]}")/ota-v2-backfill.json"

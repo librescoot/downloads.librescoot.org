@@ -76,8 +76,8 @@ jobs:
         run: .github/generate-release-index.sh
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          STABLE_BRIDGE_TAG: ${{ vars.OTA_STABLE_BRIDGE_TAG }}
-          TESTING_BRIDGE_TAG: ${{ vars.OTA_TESTING_BRIDGE_TAG }}
+          STABLE_BRIDGE_TAG: v1.4.3
+          TESTING_BRIDGE_TAG: testing-20261119T163323
           NIGHTLY_BRIDGE_TAG: ${{ vars.OTA_NIGHTLY_BRIDGE_TAG }}
 
       - name: Build site
