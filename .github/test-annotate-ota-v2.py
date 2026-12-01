@@ -1,10 +1,13 @@
+import contextlib
 import copy
 import hashlib
 import importlib.util
+import io
 import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
 path = Path(__file__).with_name('annotate-ota-v2.py')
 spec = importlib.util.spec_from_file_location('annotate_ota', path)
@@ -83,6 +86,36 @@ class AnnotationTests(unittest.TestCase):
             for channel in mod.CHANNELS:
                 self.assertEqual(latest[channel], json.loads((root / f'{channel}.json').read_text())[0])
                 self.assertEqual(latest[channel]['assets'][0]['ota'], self.policy)
+
+    def test_unreachable_sidecar_skips_only_older_releases(self):
+        def unreachable(_):
+            raise mod.FetchError('timed out')
+        older = copy.deepcopy(self.release)
+        older['tag_name'] = 'v1.4.2'
+        with tempfile.TemporaryDirectory() as root:
+            root = Path(root)
+            for channel in mod.CHANNELS:
+                (root / f'{channel}.json').write_text(json.dumps([self.release, older]))
+            (root / 'latest.json').write_text(json.dumps({c: self.release for c in mod.CHANNELS}))
+            fetch = lambda url: unreachable(url) if '/v1.4.2/' in url else self.body
+            with contextlib.redirect_stderr(io.StringIO()):
+                mod.annotate_directory(root, {}, fetch)
+            stable = json.loads((root / 'stable.json').read_text())
+            self.assertEqual(stable[0]['assets'][0]['ota'], self.policy)
+            self.assertNotIn('ota', stable[1]['assets'][0])
+            with self.assertRaises(mod.FetchError):
+                mod.annotate_directory(root, {}, unreachable)
+
+    def test_fetch_retries_then_gives_up(self):
+        response = mock.MagicMock()
+        response.__enter__.return_value.read.return_value = b'{}'
+        with mock.patch.object(mod.urllib.request, 'urlopen', side_effect=[TimeoutError(), response]) as urlopen:
+            self.assertEqual(mod.fetch_metadata.__wrapped__('https://x/a', sleep=lambda _: None), b'{}')
+            self.assertEqual(urlopen.call_count, 2)
+        with mock.patch.object(mod.urllib.request, 'urlopen', side_effect=OSError('reset')) as urlopen:
+            with self.assertRaises(mod.FetchError):
+                mod.fetch_metadata.__wrapped__('https://x/b', sleep=lambda _: None)
+            self.assertEqual(urlopen.call_count, mod.FETCH_ATTEMPTS)
 
 
 if __name__ == '__main__':

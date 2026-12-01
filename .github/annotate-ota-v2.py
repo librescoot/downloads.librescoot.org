@@ -2,9 +2,11 @@
 """Attach verified release-produced OTA capability metadata to v2 indexes."""
 import functools
 import hashlib
+import http.client
 import json
 import re
 import sys
+import time
 import urllib.request
 from pathlib import Path
 from urllib.parse import urlparse
@@ -12,6 +14,11 @@ from urllib.parse import urlparse
 HEX = re.compile(r"^[0-9a-f]{64}$")
 MAX_METADATA = 1024 * 1024
 CHANNELS = ("stable", "testing", "nightly")
+FETCH_ATTEMPTS = 3
+
+
+class FetchError(Exception):
+    pass
 
 
 def read_json(data):
@@ -26,9 +33,16 @@ def read_json(data):
 
 
 @functools.lru_cache(maxsize=128)
-def fetch_metadata(url):
-    with urllib.request.urlopen(url, timeout=30) as response:
-        data = response.read(MAX_METADATA + 1)
+def fetch_metadata(url, sleep=time.sleep):
+    for attempt in range(1, FETCH_ATTEMPTS + 1):
+        try:
+            with urllib.request.urlopen(url, timeout=30) as response:
+                data = response.read(MAX_METADATA + 1)
+            break
+        except (OSError, http.client.HTTPException) as e:
+            if attempt == FETCH_ATTEMPTS:
+                raise FetchError(f"{url}: {e}") from e
+            sleep(2 * attempt)
     if len(data) > MAX_METADATA:
         raise ValueError("OTA metadata exceeds size limit")
     return data
@@ -123,18 +137,27 @@ def annotate_release(release, backfill, fetch=fetch_metadata):
 
 
 def annotate_directory(out, backfill, fetch=fetch_metadata):
+    latest_path = out / "latest.json"
+    latest = read_json(latest_path.read_bytes())
+    if not isinstance(latest, dict):
+        raise ValueError("invalid latest manifest")
+    # An unreachable sidecar only costs an older release its annotation, which
+    # consumers treat as ineligible. The release each channel points at must
+    # be annotated.
+    current = {latest[c].get("tag_name") for c in CHANNELS if isinstance(latest.get(c), dict)}
     for channel in CHANNELS:
         path = out / f"{channel}.json"
         releases = read_json(path.read_bytes())
         if not isinstance(releases, list):
             raise ValueError(f"{channel}: expected release list")
         for release in releases:
-            annotate_release(release, backfill, fetch)
+            try:
+                annotate_release(release, backfill, fetch)
+            except FetchError as e:
+                if isinstance(release, dict) and release.get("tag_name") in current:
+                    raise
+                print(f"WARNING: {channel}: skipping OTA annotation: {e}", file=sys.stderr)
         path.write_text(json.dumps(releases, indent=2) + "\n")
-    latest_path = out / "latest.json"
-    latest = read_json(latest_path.read_bytes())
-    if not isinstance(latest, dict):
-        raise ValueError("invalid latest manifest")
     for channel in CHANNELS:
         if latest.get(channel) is not None:
             annotate_release(latest[channel], backfill, fetch)
