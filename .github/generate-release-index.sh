@@ -32,19 +32,14 @@ gh_api() {
 }
 
 
-# Fetch all releases (paginated, up to 300 — enough for months of nightlies)
+# Fetch every release: stable has fewer entries than RELEASES_PER_CHANNEL, so
+# any fixed page cap eventually pushes old stable releases out of its index.
 all_releases="[]"
 page=1
-while [ "$page" -le 3 ]; do
-  page_data=$(gh_api \
-    "${API_URL}?per_page=100&page=${page}")
-
-  count=$(echo "$page_data" | jq 'length')
-  if [ "$count" -eq 0 ]; then
-    break
-  fi
-
+while :; do
+  page_data=$(gh_api "${API_URL}?per_page=100&page=${page}")
   all_releases=$(echo "$all_releases" "$page_data" | jq -s '.[0] + .[1]')
+  [ "$(echo "$page_data" | jq 'length')" -eq 100 ] || break
   page=$((page + 1))
 done
 
@@ -176,10 +171,15 @@ for channel in nightly testing stable; do
   echo "${channel}: ${count} releases"
 done
 
-# The pinned stage-0 release, as its own entry.
-echo "$all_releases" | jq --arg tag "$BOOTSTRAP_TAG" '
+# The pinned stage-0 release, as its own entry. Fetched by tag so its age
+# relative to the newest releases does not matter.
+if ! bootstrap_release=$(gh_api "${API_URL}/tags/${BOOTSTRAP_TAG}"); then
+  bootstrap_release="{}"
+fi
+echo "[$bootstrap_release]" \
+  | jq -f "$(dirname "${BASH_SOURCE[0]}")/filter-firmware-releases.jq" \
+  | jq --arg tag "$BOOTSTRAP_TAG" '
   [.[] | select(.tag_name == $tag)]
-  | .[:1]
   | [.[] | {
       tag_name,
       published_at,
