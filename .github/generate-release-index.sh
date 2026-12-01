@@ -151,7 +151,8 @@ for channel in nightly testing stable; do
   esac
 
   echo "$all_releases" | jq --arg prefix "$prefix" --argjson limit "$RELEASES_PER_CHANNEL" '
-    [.[] | select(.tag_name | startswith($prefix))]
+    [.[] | select(.tag_name | startswith($prefix))
+         | select($prefix != "v" or (.prerelease | not))]
     | sort_by(.published_at) | reverse
     | .[:$limit]
     | [.[] | {
