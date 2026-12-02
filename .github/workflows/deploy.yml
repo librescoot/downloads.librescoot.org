@@ -60,6 +60,7 @@ jobs:
           python3 .github/test-live-release-index.py
           python3 .github/test-transition-firmware-index.py
           python3 .github/test-annotate-ota-v2.py
+          python3 .github/test-capability-anchors.py
           node .github/test-firmware-index.js
           .github/test-tiles-index.sh
           python3 .github/test-map-index.py
@@ -79,6 +80,9 @@ jobs:
           STABLE_BRIDGE_TAG: v1.4.3
           TESTING_BRIDGE_TAG: testing-20261119T163323
           NIGHTLY_BRIDGE_TAG: ${{ vars.OTA_NIGHTLY_BRIDGE_TAG }}
+          STABLE_CAPABILITY_TAG: ${{ vars.OTA_STABLE_CAPABILITY_TAG }}
+          TESTING_CAPABILITY_TAG: ${{ vars.OTA_TESTING_CAPABILITY_TAG }}
+          NIGHTLY_CAPABILITY_TAG: ${{ vars.OTA_NIGHTLY_CAPABILITY_TAG }}
 
       - name: Build site
         run: npm run build

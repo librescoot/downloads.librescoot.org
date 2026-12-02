@@ -247,3 +247,21 @@ fi
 python3 "$(dirname "${BASH_SOURCE[0]}")/annotate-ota-v2.py" \
   "$OUTDIR/v2" "$(dirname "${BASH_SOURCE[0]}")/ota-v2-backfill.json"
 echo "V2 indexes annotated with verified OTA capability metadata"
+
+# Clients without the payload.zstd declaration reach zstd releases only through
+# the channel's capability anchor, so it is fetched by tag like the bridges.
+STABLE_CAPABILITY_TAG="${STABLE_CAPABILITY_TAG:-}"
+TESTING_CAPABILITY_TAG="${TESTING_CAPABILITY_TAG:-}"
+NIGHTLY_CAPABILITY_TAG="${NIGHTLY_CAPABILITY_TAG:-}"
+for channel in stable testing nightly; do
+  case "$channel" in
+    stable) tag=$STABLE_CAPABILITY_TAG ;;
+    testing) tag=$TESTING_CAPABILITY_TAG ;;
+    nightly) tag=$NIGHTLY_CAPABILITY_TAG ;;
+  esac
+  [ -n "$tag" ] || continue
+  gh_api "${API_URL}/tags/${tag}" > "$map_releases/anchor-${channel}.json"
+done
+python3 "$(dirname "${BASH_SOURCE[0]}")/capability-anchors.py" \
+  "$OUTDIR/v2" "$map_releases" "$(dirname "${BASH_SOURCE[0]}")/ota-v2-backfill.json" \
+  "$STABLE_CAPABILITY_TAG" "$TESTING_CAPABILITY_TAG" "$NIGHTLY_CAPABILITY_TAG"

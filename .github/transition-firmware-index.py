@@ -9,19 +9,20 @@ from urllib.parse import urlparse
 CHANNELS = ("stable", "testing", "nightly")
 
 
-def validate_bridge(channel, bridge, tag):
-    if not isinstance(bridge, dict) or bridge.get("tag_name") != tag or bridge.get("draft") is not False:
-        raise ValueError(f"{channel}: bridge tag is missing, unpublished or mismatched")
+def validate_pinned_release(channel, release, tag, role):
+    """Validate a gzip release fetched by exact tag and convert it to index form."""
+    if not isinstance(release, dict) or release.get("tag_name") != tag or release.get("draft") is not False:
+        raise ValueError(f"{channel}: {role} tag is missing, unpublished or mismatched")
     if channel == "stable":
-        if tag != "v1.4.3" or bridge.get("prerelease") is not False:
-            raise ValueError("stable bridge must be published stable v1.4.3")
-    elif not re.fullmatch(rf"{channel}-\d{{8}}T\d{{6}}", tag) or bridge.get("prerelease") is not True:
-        raise ValueError(f"{channel}: invalid bridge tag or release channel")
-    if not isinstance(bridge.get("published_at"), str) or not bridge["published_at"].endswith("Z"):
-        raise ValueError(f"{channel}: bridge lacks published timestamp")
-    assets = bridge.get("assets")
+        if not re.fullmatch(r"v\d+\.\d+\.\d+", tag) or release.get("prerelease") is not False:
+            raise ValueError(f"stable {role} must be a published stable release")
+    elif not re.fullmatch(rf"{channel}-\d{{8}}T\d{{6}}", tag) or release.get("prerelease") is not True:
+        raise ValueError(f"{channel}: invalid {role} tag or release channel")
+    if not isinstance(release.get("published_at"), str) or not release["published_at"].endswith("Z"):
+        raise ValueError(f"{channel}: {role} lacks published timestamp")
+    assets = release.get("assets")
     if not isinstance(assets, list):
-        raise ValueError(f"{channel}: bridge has no assets")
+        raise ValueError(f"{channel}: {role} has no assets")
     names = set()
     converted = []
     for asset in assets:
@@ -33,21 +34,27 @@ def validate_bridge(channel, bridge, tag):
         sha = digest.removeprefix("sha256:") if digest.startswith("sha256:") else None
         converted.append({"name": name, "size": asset.get("size"), "sha256": sha, "url": asset.get("browser_download_url")})
     if any(a["name"].endswith(".ota-zstd.json") for a in converted):
-        raise ValueError(f"{channel}: bridge release is marked zstd-only")
+        raise ValueError(f"{channel}: {role} release is marked zstd-only")
     for board in ("mdb", "dbc"):
         expected = f"librescoot-unu-{board}-{tag}.mender"
         matches = [a for a in converted if a["name"] == expected]
         if len(matches) != 1:
-            raise ValueError(f"{channel}: missing bridge artifact {expected}")
+            raise ValueError(f"{channel}: missing {role} artifact {expected}")
         asset = matches[0]
         if not isinstance(asset["size"], int) or asset["size"] <= 0 or not re.fullmatch(r"[a-f0-9]{64}", asset["sha256"] or ""):
-            raise ValueError(f"{channel}: bridge artifact lacks size or SHA-256")
+            raise ValueError(f"{channel}: {role} artifact lacks size or SHA-256")
         parsed = urlparse(asset["url"] or "")
         if (parsed.scheme != "https" or parsed.hostname != "github.com" or
                 parsed.path != f"/librescoot/librescoot/releases/download/{tag}/{expected}" or
                 parsed.query or parsed.fragment):
-            raise ValueError(f"{channel}: bridge artifact URL does not match its release")
-    return {"tag_name": tag, "published_at": bridge["published_at"], "prerelease": bridge["prerelease"], "assets": converted}
+            raise ValueError(f"{channel}: {role} artifact URL does not match its release")
+    return {"tag_name": tag, "published_at": release["published_at"], "prerelease": release["prerelease"], "assets": converted}
+
+
+def validate_bridge(channel, bridge, tag):
+    if channel == "stable" and tag != "v1.4.3":
+        raise ValueError("stable bridge must be published stable v1.4.3")
+    return validate_pinned_release(channel, bridge, tag, "bridge")
 
 
 def transition(indexes, latest, bridges, tags):
